@@ -5,6 +5,55 @@ from langchain_classic.output_parsers import StructuredOutputParser, ResponseSch
 from langchain_core.prompts import PromptTemplate
 from langchain_community.document_loaders import PyPDFLoader
 
+st.set_page_config(page_title="CV Parser", page_icon="📄", layout="wide")
+
+st.markdown("""
+<style>
+.stApp {
+    background: radial-gradient(circle at 50% 0%, #1a2550 0%, #0B1020 55%);
+}
+.hero {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+.hero .tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8da2ff;
+    text-transform: uppercase;
+}
+.hero h1 { margin: 6px 0 4px 0; font-size: 40px; }
+.hero p { color: #9aa6c7; margin: 0; }
+
+[data-testid="stFileUploader"] section {
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed rgba(141,162,255,0.45);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.stButton > button {
+    background: linear-gradient(90deg, #6C8CFF, #9B6CFF);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.6rem 1.6rem;
+    font-weight: 600;
+}
+.stButton > button:hover { filter: brightness(1.15); color: white; }
+
+[data-testid="stJson"] {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px;
+}
+</style>
+""", unsafe_allow_html=True)
+
 model_name = "Qwen/Qwen2.5-3B-Instruct"
 
 
@@ -94,8 +143,13 @@ def extract_json_block(text):
 
     return f"```json\n{block}\n```"
 
-st.title("CV Parser")
-st.write("Upload a CV (PDF) and extract the candidate profile as JSON.")
+st.markdown("""
+<div class="hero">
+  <div class="tag">✦ CV Parser</div>
+  <h1>Upload a CV. Get structured data.</h1>
+  <p>Extract name, education, skills and experience as clean JSON.</p>
+</div>
+""", unsafe_allow_html=True)
 
 uploaded_file = st.file_uploader("Upload CV", type="pdf")
 
