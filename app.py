@@ -174,7 +174,22 @@ if uploaded_file is not None:
             json_text = extract_json_block(response)
             output_data = output_parser.parse(json_text)
             st.subheader("Result")
-            st.json(output_data)
+            st.markdown(f"**Name:** {output_data['full_name']}")
+            st.markdown(f"**Email:** {output_data['email']}")
+
+            st.markdown("**Education**")
+            for edu in output_data["education"]:
+                st.write(f"- {edu['degree']}, {edu['institution']} ({edu['year']})")
+
+            st.markdown("**Skills**")
+            st.write(", ".join(output_data["skills"]))
+
+            st.markdown("**Experience**")
+            if output_data["experience"]:
+                for exp in output_data["experience"]:
+                    st.write(f"- {exp['role']} at {exp['company']} ({exp['years']})")
+            else:
+                st.write("No experience listed.")
         except Exception as e:
             st.error(f"Could not parse the model output: {e}")
             st.text(response)
